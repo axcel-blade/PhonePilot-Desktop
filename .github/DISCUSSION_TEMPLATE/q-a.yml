@@ -1,0 +1,18 @@
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look at [Troubleshooting](https://github.com/axcel-blade/PhonePilot-Desktop/blob/main/docs/TROUBLESHOOTING.md) first.
+        This page is public: remove phone numbers, messages, names and pairing codes.
+  - type: textarea
+    id: question
+    attributes:
+      label: What do you want to know?
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: PhonePilot, Windows and Android versions, and the connection (USB, Wi-Fi or Bluetooth).

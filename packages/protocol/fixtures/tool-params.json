@@ -1,0 +1,266 @@
+[
+  {
+    "tool": "list_devices",
+    "valid": true,
+    "params": {}
+  },
+  {
+    "tool": "connection_status",
+    "valid": true,
+    "params": {}
+  },
+  {
+    "tool": "device_info",
+    "valid": true,
+    "params": {}
+  },
+  {
+    "tool": "get_ui_tree",
+    "valid": true,
+    "params": {}
+  },
+  {
+    "tool": "screenshot",
+    "valid": true,
+    "params": {}
+  },
+  {
+    "tool": "get_notifications",
+    "valid": true,
+    "params": {}
+  },
+  {
+    "tool": "get_clipboard",
+    "valid": true,
+    "params": {}
+  },
+  {
+    "tool": "get_ui_tree",
+    "valid": false,
+    "params": {
+      "extra": 1
+    }
+  },
+  {
+    "tool": "pull_file",
+    "valid": true,
+    "params": {
+      "remotePath": "/sdcard/Download/a b.pdf"
+    }
+  },
+  {
+    "tool": "pull_file",
+    "valid": false,
+    "params": {
+      "remotePath": "/data/data/x"
+    }
+  },
+  {
+    "tool": "tap",
+    "valid": true,
+    "params": {
+      "elementId": "s1:4"
+    }
+  },
+  {
+    "tool": "tap",
+    "valid": true,
+    "params": {
+      "x": 0,
+      "y": 10
+    }
+  },
+  {
+    "tool": "tap",
+    "valid": false,
+    "params": {
+      "x": -1,
+      "y": 10
+    }
+  },
+  {
+    "tool": "tap",
+    "valid": false,
+    "params": {
+      "x": 1.5,
+      "y": 10
+    }
+  },
+  {
+    "tool": "tap",
+    "valid": false,
+    "params": {
+      "x": "1; rm",
+      "y": 1
+    }
+  },
+  {
+    "tool": "tap",
+    "valid": false,
+    "params": {}
+  },
+  {
+    "tool": "tap",
+    "valid": false,
+    "params": {
+      "x": 1
+    }
+  },
+  {
+    "tool": "tap",
+    "valid": false,
+    "params": {
+      "elementId": "s1:4",
+      "x": 1,
+      "y": 2
+    }
+  },
+  {
+    "tool": "swipe",
+    "valid": true,
+    "params": {
+      "x1": 1,
+      "y1": 2,
+      "x2": 3,
+      "y2": 4,
+      "durationMs": 200
+    }
+  },
+  {
+    "tool": "swipe",
+    "valid": false,
+    "params": {
+      "x1": 1,
+      "y1": 2,
+      "x2": 3
+    }
+  },
+  {
+    "tool": "type_text",
+    "valid": true,
+    "params": {
+      "text": "it's $(fine)"
+    }
+  },
+  {
+    "tool": "type_text",
+    "valid": false,
+    "params": {
+      "text": ""
+    }
+  },
+  {
+    "tool": "press_key",
+    "valid": true,
+    "params": {
+      "key": "home"
+    }
+  },
+  {
+    "tool": "press_key",
+    "valid": false,
+    "params": {
+      "key": "KEYCODE_POWER"
+    }
+  },
+  {
+    "tool": "open_app",
+    "valid": true,
+    "params": {
+      "package": "com.android.settings"
+    }
+  },
+  {
+    "tool": "open_app",
+    "valid": false,
+    "params": {
+      "package": "com.a; reboot"
+    }
+  },
+  {
+    "tool": "set_clipboard",
+    "valid": true,
+    "params": {
+      "text": ""
+    }
+  },
+  {
+    "tool": "set_clipboard",
+    "valid": false,
+    "params": {}
+  },
+  {
+    "tool": "push_file",
+    "valid": true,
+    "params": {
+      "localName": "a.pdf",
+      "remotePath": "/sdcard/Download/a.pdf"
+    }
+  },
+  {
+    "tool": "push_file",
+    "valid": false,
+    "params": {
+      "localName": "../a.pdf",
+      "remotePath": "/sdcard/Download/a.pdf"
+    }
+  },
+  {
+    "tool": "send_sms",
+    "valid": true,
+    "params": {
+      "to": "+15550100",
+      "body": "hi"
+    }
+  },
+  {
+    "tool": "send_sms",
+    "valid": false,
+    "params": {
+      "to": "mum",
+      "body": "hi"
+    }
+  },
+  {
+    "tool": "make_call",
+    "valid": true,
+    "params": {
+      "to": "+15550100"
+    }
+  },
+  {
+    "tool": "make_call",
+    "valid": false,
+    "params": {
+      "to": "*#06#"
+    }
+  },
+  {
+    "tool": "install_app",
+    "valid": true,
+    "params": {
+      "localName": "app.apk"
+    }
+  },
+  {
+    "tool": "install_app",
+    "valid": false,
+    "params": {
+      "localName": "app.exe"
+    }
+  },
+  {
+    "tool": "delete_file",
+    "valid": true,
+    "params": {
+      "remotePath": "/sdcard/Download/a.pdf"
+    }
+  },
+  {
+    "tool": "delete_file",
+    "valid": false,
+    "params": {
+      "remotePath": "-rf"
+    }
+  }
+]

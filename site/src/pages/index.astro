@@ -1,0 +1,217 @@
+---
+import Command from '../components/Command.astro';
+import Layout from '../layouts/Layout.astro';
+import { desktop, docs, mobile } from '../links';
+---
+
+<Layout>
+  <section class="hero">
+    <div>
+      <h1>Let your AI use your phone. On your terms.</h1>
+      <p class="lede">
+        PhonePilot connects AI assistants that support MCP to your own Android phone, through
+        your Windows PC. They can read the screen, tap, type and open apps. You approve anything
+        sensitive, and STOP ends it at once.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install</a>
+        <a class="btn" href="#tools">See the 19 tools</a>
+        <a class="btn" href={desktop}
+          >View on GitHub</a
+        >
+      </div>
+    </div>
+    <figure>
+      <div class="popup" aria-hidden="true">
+        <p>An AI client wants to do this on My phone:</p>
+        <strong>Send a text message</strong>
+        <dl>
+          <dt>To</dt>
+          <dd>+44 7700 900123</dd>
+          <dt>Message</dt>
+          <dd>Running ten minutes late, see you soon!</dd>
+        </dl>
+        <p>Denied automatically in 42 s.</p>
+        <div><span>Deny</span><span>Allow once</span></div>
+      </div>
+      <figcaption>You see the exact action before it happens. No answer means no.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Install</h2>
+    <div class="grid wide">
+      <div class="card">
+        <h3>1. On the PC</h3>
+        <p>Windows 10 (2004 or newer) or 11. The installer contains everything it needs.</p>
+        <ol class="steps">
+          <li>
+            Download <strong>PhonePilot-Setup</strong> from the
+            <a href={`${desktop}/releases`}>PC releases</a>
+            and open it.
+          </li>
+          <li>
+            It is not code signed, so Windows may warn you. If you trust it, choose
+            <strong>More info</strong>, then <strong>Run anyway</strong>.
+          </li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>2. On the phone</h3>
+        <p>Android 11 or newer. It is installed directly, not from Google Play.</p>
+        <ol class="steps">
+          <li>
+            Download the <strong>.apk</strong> from the
+            <a href={`${mobile}/releases`}
+              >phone app releases</a
+            >
+            and open it.
+          </li>
+          <li>
+            Tap <strong>Set up</strong>, allow notifications and turn on
+            <strong>Phone control</strong>.
+          </li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>3. Pair them</h3>
+        <p>By USB, on the same Wi-Fi, or with Bluetooth.</p>
+        <ol class="steps">
+          <li>On the PC, press <strong>Pair a phone</strong>.</li>
+          <li>On the phone, tap <strong>Pair with a PC</strong> and scan the code.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>4. Connect your AI</h3>
+        <p>For AI clients that can start a local MCP server.</p>
+        <ol class="steps">
+          <li>
+            Open <strong>Connect an AI</strong>, press <strong>Copy settings</strong> and paste
+            them into your AI client.
+          </li>
+          <li>Restart the client and ask: “Which phones are connected?”</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">
+      Need more help? Read the
+      <a href={`${docs}/SETUP_GUIDE.md`}
+        >full setup guide</a
+      >
+      or
+      <a
+        href={`${docs}/TROUBLESHOOTING.md`}
+        >troubleshooting</a
+      >.
+    </p>
+    <div class="card">
+      <h3>Run it from source</h3>
+      <p>Needs Git, Node 22 or newer, pnpm and adb. Run these one after another:</p>
+      <Command text="git clone https://github.com/axcel-blade/PhonePilot-Desktop.git" />
+      <Command text="cd PhonePilot-Desktop" />
+      <Command text="pnpm install" />
+      <Command text="pnpm build" />
+      <Command text="pnpm desktop --mock" />
+      <p class="note">
+        <code>--mock</code> uses a pretend phone, so you can try it safely. Details:
+        <a href={`${docs}/BUILDING.md`}
+          >build it yourself</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">What an AI can do</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Read</h3>
+        <p>Allowed at first. You can change each one.</p>
+        <ul class="tools">
+          <li>List phones</li>
+          <li>Check the connection</li>
+          <li>Phone details</li>
+          <li>Read the screen</li>
+          <li>Screenshot</li>
+          <li>Notifications</li>
+          <li>Clipboard</li>
+          <li>Copy a file to the PC</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Act</h3>
+        <p>Allowed at first. Set any of them to ask you, or to never.</p>
+        <ul class="tools">
+          <li>Tap</li>
+          <li>Swipe</li>
+          <li>Type text</li>
+          <li>Press a key</li>
+          <li>Open an app</li>
+          <li>Change the clipboard</li>
+          <li>Copy a file to the phone</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sensitive</h3>
+        <p>Always asks you first. This cannot be turned off.</p>
+        <ul class="tools">
+          <li>Send a text message</li>
+          <li>Make a call</li>
+          <li>Install an app</li>
+          <li>Delete a file</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="control-h">
+    <h2 id="control-h">You stay in control</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>STOP</h3>
+        <p>
+          One button on the PC and one on the phone. It cancels and blocks everything, and stays
+          on after a restart.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Blocked apps</h3>
+        <p>
+          Well-known banking, payment, password and authenticator apps are blocked from the
+          start. Add your own bank, because no list knows every app.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Private connection</h3>
+        <p>
+          Your phone and PC check each other and encrypt everything, on USB, Wi-Fi and
+          Bluetooth. No PhonePilot cloud and no telemetry.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Action log</h3>
+        <p>
+          See what was done or tried. Typed text and messages are not stored, only their length.
+        </p>
+      </div>
+    </div>
+    <p class="note">
+      What a tool returns, such as a screenshot, goes to your AI client and its provider. An AI
+      that can tap could also press Send inside an app. Please read
+      <a href={`${docs}/SECURITY.md`}
+        >what PhonePilot cannot protect against</a
+      >.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol class="flow">
+      <li>You ask your AI assistant for something.</li>
+      <li>It sends a tool call to PhonePilot on your PC.</li>
+      <li>PhonePilot checks your rules, and asks you if needed.</li>
+      <li>Your phone does it, and the result goes back to the assistant.</li>
+    </ol>
+  </section>
+
+</Layout>

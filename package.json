@@ -1,0 +1,31 @@
+{
+  "name": "phonepilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -b && pnpm --filter @phonepilot/desktop build",
+    "build:bluetooth": "dotnet build helpers/bluetooth-win -c Release --nologo",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "sync:mobile": "node scripts/sync-mobile-protocol.mjs",
+    "check": "pnpm build && pnpm lint && pnpm test && pnpm sync:mobile --check",
+    "core": "node packages/core/dist/cli.js",
+    "package:windows": "node scripts/package-windows.mjs",
+    "desktop": "pnpm --filter @phonepilot/desktop start"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "resedit": "3.1.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "methods": {
+    "pair": {
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "secret": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": ["secret", "name"]
+      },
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pcName": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": ["pcName"]
+      }
+    },
+    "get_foreground": {
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "systemSurface": {
+            "type": "boolean"
+          },
+          "screen": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["width", "height"]
+          }
+        },
+        "required": ["apps", "systemSurface"]
+      }
+    },
+    "file_stat": {
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "remotePath": {
+            "type": "string",
+            "pattern": "^/sdcard/.+",
+            "maxLength": 1024
+          }
+        },
+        "required": ["remotePath"]
+      },
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": ["size"]
+      }
+    },
+    "file_read": {
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "remotePath": {
+            "type": "string",
+            "pattern": "^/sdcard/.+",
+            "maxLength": 1024
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 262144
+          }
+        },
+        "required": ["remotePath", "offset", "length"]
+      },
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "string",
+            "maxLength": 400000
+          }
+        },
+        "required": ["data"]
+      }
+    },
+    "file_write": {
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "remotePath": {
+            "type": "string",
+            "pattern": "^/sdcard/.+",
+            "maxLength": 1024
+          },
+          "uploadId": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,64}$"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "data": {
+            "type": "string",
+            "maxLength": 400000
+          },
+          "last": {
+            "type": "boolean"
+          }
+        },
+        "required": ["remotePath", "uploadId", "offset", "data", "last"]
+      },
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    }
+  },
+  "events": {
+    "hello": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "androidVersion": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "appVersion": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stopped": {
+              "type": "boolean"
+            },
+            "unavailable": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          },
+          "required": ["stopped", "unavailable"]
+        }
+      },
+      "required": ["name", "model", "androidVersion", "appVersion", "status"]
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stopped": {
+          "type": "boolean"
+        },
+        "unavailable": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "required": ["stopped", "unavailable"]
+    },
+    "pc_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "wifiPort": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "hosts": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "bluetooth": {
+          "type": "string",
+          "pattern": "^([0-9A-F]{2}:){5}[0-9A-F]{2}$"
+        }
+      },
+      "required": ["name", "wifiPort", "hosts"]
+    },
+    "welcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paired": {
+          "type": "boolean"
+        },
+        "pairing": {
+          "type": "boolean"
+        }
+      },
+      "required": ["paired", "pairing"]
+    }
+  }
+}

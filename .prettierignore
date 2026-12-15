@@ -1,0 +1,9 @@
+dist
+node_modules
+pnpm-lock.yaml
+LICENSE
+bin
+obj
+tools
+release
+.astro

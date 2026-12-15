@@ -1,0 +1,60 @@
+---
+import { desktop, docs, mobileSite } from '../links';
+import '../styles/site.css';
+
+const description =
+  'Let an AI assistant use your own Android phone from your Windows PC, over USB, Wi-Fi or Bluetooth. You approve anything sensitive and can stop it at any time.';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>PhonePilot</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}icon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href={base}>
+        <img src={`${base}icon.svg`} width="24" height="24" alt="" />
+        PhonePilot
+      </a>
+      <nav aria-label="Main">
+        <a href="#install">Install</a>
+        <a href="#tools">Tools</a>
+        <a href={`${docs}/SETUP_GUIDE.md`}
+          >Docs</a
+        >
+        <a href={mobileSite}>Phone app</a>
+        <a href={desktop}>GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <span>PhonePilot · MIT License</span>
+      <span>
+        <a href={desktop}>PC app</a> ·
+        <a href={mobileSite}>Phone app</a> ·
+        <a href={`${desktop}/blob/main/SUPPORT.md`}
+          >Get help</a
+        >
+      </span>
+      <span>Android is a trademark of Google LLC. Not affiliated with Google.</span>
+    </footer>
+  </body>
+</html>
