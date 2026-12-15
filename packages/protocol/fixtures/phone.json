@@ -1,0 +1,260 @@
+[
+  {
+    "kind": "params",
+    "name": "pair",
+    "valid": true,
+    "value": {
+      "secret": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Pixel"
+    }
+  },
+  {
+    "kind": "params",
+    "name": "pair",
+    "valid": false,
+    "value": {
+      "secret": "short",
+      "name": "x"
+    }
+  },
+  {
+    "kind": "params",
+    "name": "pair",
+    "valid": false,
+    "value": {
+      "name": "x"
+    }
+  },
+  {
+    "kind": "result",
+    "name": "pair",
+    "valid": true,
+    "value": {
+      "pcName": "PC"
+    }
+  },
+  {
+    "kind": "params",
+    "name": "get_foreground",
+    "valid": true,
+    "value": {}
+  },
+  {
+    "kind": "result",
+    "name": "get_foreground",
+    "valid": true,
+    "value": {
+      "apps": ["a.b"],
+      "systemSurface": false,
+      "screen": {
+        "width": 1,
+        "height": 2
+      }
+    }
+  },
+  {
+    "kind": "result",
+    "name": "get_foreground",
+    "valid": false,
+    "value": {
+      "apps": ["a.b"]
+    }
+  },
+  {
+    "kind": "params",
+    "name": "file_stat",
+    "valid": true,
+    "value": {
+      "remotePath": "/sdcard/a"
+    }
+  },
+  {
+    "kind": "params",
+    "name": "file_stat",
+    "valid": false,
+    "value": {
+      "remotePath": "/data/a"
+    }
+  },
+  {
+    "kind": "result",
+    "name": "file_stat",
+    "valid": true,
+    "value": {
+      "size": 0
+    }
+  },
+  {
+    "kind": "params",
+    "name": "file_read",
+    "valid": true,
+    "value": {
+      "remotePath": "/sdcard/a",
+      "offset": 0,
+      "length": 262144
+    }
+  },
+  {
+    "kind": "params",
+    "name": "file_read",
+    "valid": false,
+    "value": {
+      "remotePath": "/sdcard/a",
+      "offset": 0,
+      "length": 262145
+    }
+  },
+  {
+    "kind": "params",
+    "name": "file_read",
+    "valid": false,
+    "value": {
+      "remotePath": "/sdcard/a",
+      "offset": -1,
+      "length": 1
+    }
+  },
+  {
+    "kind": "result",
+    "name": "file_read",
+    "valid": true,
+    "value": {
+      "data": "AAAA"
+    }
+  },
+  {
+    "kind": "params",
+    "name": "file_write",
+    "valid": true,
+    "value": {
+      "remotePath": "/sdcard/a",
+      "uploadId": "a-1",
+      "offset": 0,
+      "data": "",
+      "last": true
+    }
+  },
+  {
+    "kind": "params",
+    "name": "file_write",
+    "valid": false,
+    "value": {
+      "remotePath": "/sdcard/a",
+      "uploadId": "../x",
+      "offset": 0,
+      "data": "",
+      "last": true
+    }
+  },
+  {
+    "kind": "result",
+    "name": "file_write",
+    "valid": true,
+    "value": {}
+  },
+  {
+    "kind": "event",
+    "name": "hello",
+    "valid": true,
+    "value": {
+      "name": "Pixel",
+      "model": "Pixel 9",
+      "androidVersion": "17",
+      "appVersion": "0.2.0",
+      "status": {
+        "stopped": false,
+        "unavailable": {
+          "tap": "Turn on accessibility."
+        }
+      }
+    }
+  },
+  {
+    "kind": "event",
+    "name": "hello",
+    "valid": false,
+    "value": {
+      "name": "Pixel"
+    }
+  },
+  {
+    "kind": "event",
+    "name": "status",
+    "valid": true,
+    "value": {
+      "stopped": false,
+      "unavailable": {
+        "tap": "Turn on accessibility."
+      }
+    }
+  },
+  {
+    "kind": "event",
+    "name": "status",
+    "valid": false,
+    "value": {
+      "stopped": "no",
+      "unavailable": {}
+    }
+  },
+  {
+    "kind": "event",
+    "name": "pc_info",
+    "valid": true,
+    "value": {
+      "name": "PC",
+      "wifiPort": 47823,
+      "hosts": ["192.168.1.2"]
+    }
+  },
+  {
+    "kind": "event",
+    "name": "pc_info",
+    "valid": false,
+    "value": {
+      "name": "PC",
+      "wifiPort": 99999,
+      "hosts": []
+    }
+  },
+  {
+    "kind": "event",
+    "name": "pc_info",
+    "valid": true,
+    "value": {
+      "name": "PC",
+      "wifiPort": 0,
+      "hosts": [],
+      "bluetooth": "AA:BB:CC:DD:EE:0F"
+    }
+  },
+  {
+    "kind": "event",
+    "name": "pc_info",
+    "valid": false,
+    "value": {
+      "name": "PC",
+      "wifiPort": 0,
+      "hosts": [],
+      "bluetooth": "AA-BB"
+    }
+  },
+  {
+    "kind": "event",
+    "name": "welcome",
+    "valid": true,
+    "value": {
+      "paired": true,
+      "pairing": false
+    }
+  },
+  {
+    "kind": "event",
+    "name": "welcome",
+    "valid": false,
+    "value": {
+      "paired": "yes",
+      "pairing": false
+    }
+  }
+]

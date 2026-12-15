@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "tools": {
+    "list_devices": {
+      "category": "read",
+      "description": "List phones known to this PC with their state and active transport.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "connection_status": {
+      "category": "read",
+      "description": "Show whether a phone is reachable, over which transport, and whether STOP is active.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "device_info": {
+      "category": "read",
+      "description": "Get model, Android version, screen size and battery level.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "get_ui_tree": {
+      "category": "read",
+      "description": "List what is on screen: element IDs, role, text and bounds. Prefer this over screenshot. IDs are only valid until the screen changes.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string"
+                },
+                "bounds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "flags": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "clickable",
+                      "editable",
+                      "scrollable",
+                      "checked",
+                      "selected",
+                      "focused",
+                      "disabled",
+                      "password"
+                    ]
+                  }
+                }
+              },
+              "required": ["id", "role", "bounds"]
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": ["app", "elements", "truncated"]
+      }
+    },
+    "screenshot": {
+      "category": "read",
+      "description": "Capture the screen. Pixel coordinates match those used by tap and swipe, unless the result has screenWidth and screenHeight: then the image was shrunk for Bluetooth, so scale coordinates up to that size.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mimeType": {
+            "enum": ["image/png", "image/jpeg"]
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "string"
+          },
+          "screenWidth": {
+            "type": "integer"
+          },
+          "screenHeight": {
+            "type": "integer"
+          }
+        },
+        "required": ["mimeType", "width", "height", "data"]
+      }
+    },
+    "get_notifications": {
+      "category": "read",
+      "description": "List current notifications. Notifications from blocked apps are left out.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "notifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "app": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": ["app"]
+            }
+          }
+        },
+        "required": ["notifications"]
+      }
+    },
+    "get_clipboard": {
+      "category": "read",
+      "description": "Read the phone clipboard.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "pull_file": {
+      "category": "read",
+      "description": "Copy a file from the phone into the PhonePilot transfer folder on the PC. Never overwrites.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "remotePath": {
+            "type": "string",
+            "pattern": "^/sdcard/.+",
+            "maxLength": 1024,
+            "description": "Path on the phone under /sdcard/, for example /sdcard/Download/a.pdf"
+          }
+        },
+        "required": ["remotePath"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "tap": {
+      "category": "act",
+      "description": "Tap an element by ID from the latest get_ui_tree, or a screen coordinate. Give elementId, or both x and y.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "elementId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9:_-]{1,64}$"
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          }
+        },
+        "oneOf": [
+          {
+            "required": ["elementId"],
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["x"]
+                },
+                {
+                  "required": ["y"]
+                }
+              ]
+            }
+          },
+          {
+            "required": ["x", "y"],
+            "not": {
+              "required": ["elementId"]
+            }
+          }
+        ]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "swipe": {
+      "category": "act",
+      "description": "Swipe from one screen coordinate to another.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "x1": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "y1": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "x2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "y2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 5000,
+            "default": 300
+          }
+        },
+        "required": ["x1", "y1", "x2", "y2"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "type_text": {
+      "category": "act",
+      "description": "Type text into the focused text field. Password fields are always refused. Use press_key enter for a new line.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": ["text"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "press_key": {
+      "category": "act",
+      "description": "Press a navigation or system key.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "enum": [
+              "home",
+              "back",
+              "recents",
+              "enter",
+              "delete",
+              "tab",
+              "up",
+              "down",
+              "left",
+              "right",
+              "wake",
+              "volume_up",
+              "volume_down"
+            ]
+          }
+        },
+        "required": ["key"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "open_app": {
+      "category": "act",
+      "description": "Open an installed app by package name.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "package": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$",
+            "maxLength": 255,
+            "description": "Android package name, for example com.android.settings"
+          }
+        },
+        "required": ["package"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "set_clipboard": {
+      "category": "act",
+      "description": "Replace the phone clipboard text.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        },
+        "required": ["text"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "push_file": {
+      "category": "act",
+      "description": "Copy a file from the PhonePilot transfer folder on the PC to the phone. Never overwrites.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "localName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[^/\\\\:*?\"<>|\\u0000-\\u001f]+$",
+            "description": "File name inside the transfer folder"
+          },
+          "remotePath": {
+            "type": "string",
+            "pattern": "^/sdcard/.+",
+            "maxLength": 1024,
+            "description": "Path on the phone under /sdcard/, for example /sdcard/Download/a.pdf"
+          }
+        },
+        "required": ["localName", "remotePath"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "send_sms": {
+      "category": "sensitive",
+      "description": "Send a text message. Always needs approval on the PC.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "type": "string",
+            "pattern": "^\\+?[0-9]{2,15}$",
+            "description": "Phone number, digits with an optional leading +"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1600
+          }
+        },
+        "required": ["to", "body"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "make_call": {
+      "category": "sensitive",
+      "description": "Start a phone call. Always needs approval on the PC.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "type": "string",
+            "pattern": "^\\+?[0-9]{2,15}$",
+            "description": "Phone number, digits with an optional leading +"
+          }
+        },
+        "required": ["to"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "install_app": {
+      "category": "sensitive",
+      "description": "Install an APK from the PhonePilot transfer folder. Always needs approval on the PC.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "localName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[^/\\\\:*?\"<>|\\u0000-\\u001f]+\\.[aA][pP][kK]$",
+            "description": "APK file name inside the transfer folder"
+          }
+        },
+        "required": ["localName"]
+      },
+      "result": {
+        "type": "object"
+      }
+    },
+    "delete_file": {
+      "category": "sensitive",
+      "description": "Permanently delete one file from the phone. Always needs approval on the PC.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "remotePath": {
+            "type": "string",
+            "pattern": "^/sdcard/.+",
+            "maxLength": 1024,
+            "description": "Path on the phone under /sdcard/, for example /sdcard/Download/a.pdf"
+          }
+        },
+        "required": ["remotePath"]
+      },
+      "result": {
+        "type": "object"
+      }
+    }
+  }
+}

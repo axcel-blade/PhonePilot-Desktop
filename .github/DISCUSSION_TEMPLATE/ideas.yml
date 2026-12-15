@@ -1,0 +1,13 @@
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is your idea?
+      description: Tell us what you want to do, and why it is hard today.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Is there a risk?
+      description: Could it read or change something private? Should it ask the owner first?

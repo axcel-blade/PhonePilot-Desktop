@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://phonepilot.local/schemas/v1/message.json",
+  "title": "PhonePilot wire message, version 1",
+  "type": "object",
+  "required": ["v", "type"],
+  "properties": { "v": { "const": 1 } },
+  "oneOf": [
+    { "$ref": "#/definitions/request" },
+    { "$ref": "#/definitions/success" },
+    { "$ref": "#/definitions/failure" },
+    { "$ref": "#/definitions/cancel" },
+    { "$ref": "#/definitions/event" }
+  ],
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "id", "method", "params", "timeoutMs"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "request" },
+        "id": { "$ref": "#/definitions/id" },
+        "method": { "type": "string", "pattern": "^[a-z][a-z_]{0,63}$" },
+        "params": { "type": "object" },
+        "timeoutMs": { "type": "integer", "minimum": 1, "maximum": 300000 }
+      }
+    },
+    "success": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "id", "ok", "result"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "response" },
+        "id": { "$ref": "#/definitions/id" },
+        "ok": { "const": true },
+        "result": { "type": "object" }
+      }
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "id", "ok", "error"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "response" },
+        "id": { "$ref": "#/definitions/id" },
+        "ok": { "const": false },
+        "error": { "$ref": "#/definitions/error" }
+      }
+    },
+    "cancel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "id"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "cancel" },
+        "id": { "$ref": "#/definitions/id" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "type", "event", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "event" },
+        "event": { "type": "string", "pattern": "^[a-z][a-z_]{0,63}$" },
+        "data": { "type": "object" }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "unauthorized",
+            "unsupported",
+            "permission_denied",
+            "approval_denied",
+            "app_blocked",
+            "foreground_unknown",
+            "screen_unavailable",
+            "stopped",
+            "no_device",
+            "device_ambiguous",
+            "device_not_ready",
+            "stale_element",
+            "password_field",
+            "not_found",
+            "too_large",
+            "timeout",
+            "outcome_unknown",
+            "action_failed",
+            "connection_lost",
+            "core_unavailable",
+            "internal"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "hint": { "type": "string", "maxLength": 2000 }
+      }
+    }
+  }
+}

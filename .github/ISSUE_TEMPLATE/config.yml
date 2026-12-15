@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/axcel-blade/PhonePilot-Desktop/security
+    about: Report it privately, not in a public issue.
+  - name: Troubleshooting
+    url: https://github.com/axcel-blade/PhonePilot-Desktop/blob/main/docs/TROUBLESHOOTING.md
+    about: Answers to common problems.

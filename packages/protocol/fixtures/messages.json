@@ -1,0 +1,164 @@
+[
+  {
+    "name": "request",
+    "valid": true,
+    "message": {
+      "v": 1,
+      "type": "request",
+      "id": "r1",
+      "method": "tap",
+      "params": {
+        "x": 1,
+        "y": 2
+      },
+      "timeoutMs": 30000
+    }
+  },
+  {
+    "name": "success response",
+    "valid": true,
+    "message": {
+      "v": 1,
+      "type": "response",
+      "id": "r1",
+      "ok": true,
+      "result": {}
+    }
+  },
+  {
+    "name": "error response",
+    "valid": true,
+    "message": {
+      "v": 1,
+      "type": "response",
+      "id": "r1",
+      "ok": false,
+      "error": {
+        "code": "stale_element",
+        "message": "Element is gone.",
+        "hint": "Call get_ui_tree again."
+      }
+    }
+  },
+  {
+    "name": "cancel",
+    "valid": true,
+    "message": {
+      "v": 1,
+      "type": "cancel",
+      "id": "r1"
+    }
+  },
+  {
+    "name": "event",
+    "valid": true,
+    "message": {
+      "v": 1,
+      "type": "event",
+      "event": "stopped",
+      "data": {}
+    }
+  },
+  {
+    "name": "wrong version",
+    "valid": false,
+    "message": {
+      "v": 2,
+      "type": "request",
+      "id": "r1",
+      "method": "tap",
+      "params": {},
+      "timeoutMs": 30000
+    }
+  },
+  {
+    "name": "missing id",
+    "valid": false,
+    "message": {
+      "v": 1,
+      "type": "request",
+      "method": "tap",
+      "params": {},
+      "timeoutMs": 1
+    }
+  },
+  {
+    "name": "empty id",
+    "valid": false,
+    "message": {
+      "v": 1,
+      "type": "request",
+      "id": "",
+      "method": "tap",
+      "params": {},
+      "timeoutMs": 30000
+    }
+  },
+  {
+    "name": "unknown type",
+    "valid": false,
+    "message": {
+      "v": 1,
+      "type": "shell",
+      "id": "r1"
+    }
+  },
+  {
+    "name": "extra field",
+    "valid": false,
+    "message": {
+      "v": 1,
+      "type": "request",
+      "id": "r1",
+      "method": "tap",
+      "params": {},
+      "timeoutMs": 30000,
+      "shell": "rm"
+    }
+  },
+  {
+    "name": "zero timeout",
+    "valid": false,
+    "message": {
+      "v": 1,
+      "type": "request",
+      "id": "r1",
+      "method": "tap",
+      "params": {},
+      "timeoutMs": 0
+    }
+  },
+  {
+    "name": "ok true with error",
+    "valid": false,
+    "message": {
+      "v": 1,
+      "type": "response",
+      "id": "r1",
+      "ok": true,
+      "error": {
+        "code": "internal",
+        "message": "x"
+      }
+    }
+  },
+  {
+    "name": "unknown error code",
+    "valid": false,
+    "message": {
+      "v": 1,
+      "type": "response",
+      "id": "r1",
+      "ok": false,
+      "error": {
+        "code": "oops",
+        "message": "x"
+      }
+    }
+  },
+  {
+    "name": "not an object",
+    "valid": false,
+    "message": "hello"
+  }
+]
