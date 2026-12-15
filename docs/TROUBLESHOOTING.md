@@ -71,9 +71,24 @@ Press **Unpair** on the PC.
 
 ## The AI client does not show PhonePilot
 
-1. Check that the pasted settings are valid JSON and that there is only one `mcpServers` section.
-2. Restart the AI client completely.
-3. If you moved or reinstalled PhonePilot in another folder, copy the settings again.
+1. Close the AI client completely, also in the taskbar corner, and open it again.
+2. Open **Connect an AI**. If it says **Connected to another copy of PhonePilot**, press
+   **Connect to this copy**. This happens when PhonePilot moved to another folder.
+3. If it says **Cannot be connected automatically**, the settings of that client contain comments or a
+   mistake. PhonePilot does not touch them then, so add its settings by hand.
+4. If you pasted the settings yourself, check that they are valid JSON and that there is only one
+   `mcpServers` section.
+
+## Updating does not work
+
+- **"Check your internet connection":** PhonePilot could not reach github.com. A firewall or company
+  network may block it.
+- **"The download is damaged or was changed":** try again. If it keeps happening, do not install the file
+  by hand. Something on your network may be changing downloads.
+- **"The new version does not fit this one" on the phone:** you have a test build, which is signed with
+  another key. Uninstall it, install the new `.apk` and pair again.
+- You can always download the [installer](https://github.com/axcel-blade/PhonePilot-Desktop/releases/latest)
+  and the [`.apk`](https://github.com/axcel-blade/PhonePilot-Mobile/releases/latest) yourself.
 
 ## Start over
 

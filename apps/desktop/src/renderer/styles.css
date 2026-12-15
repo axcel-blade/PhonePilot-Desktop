@@ -203,6 +203,26 @@ nav {
   justify-content: space-between;
   padding: 4px 0;
 }
+.client + .client {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.client p {
+  margin: 0;
+}
+/* The symbol stays above 64 px, with clear space around the logo. */
+.credit {
+  padding: 24px 12px;
+  text-align: center;
+}
+.credit img {
+  width: 225px;
+  margin-bottom: 12px;
+}
+.credit p {
+  margin: 0 auto;
+}
 .qr {
   display: block;
   width: min(360px, 100%);

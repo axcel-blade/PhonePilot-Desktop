@@ -130,6 +130,7 @@ and app lists for you. For anything else, edit `config.json` there and restart P
   "port": 47821,
   "usbPort": 47822,
   "wifiPort": 47823,
+  "updates": true,
   "wifi": true,
   "bluetooth": true
 }
@@ -137,6 +138,7 @@ and app lists for you. For anything else, edit `config.json` there and restart P
 
 - `permissions`: `allow`, `ask` or `deny` for each tool. Sensitive tools cannot be set to `allow`.
   Without the desktop app, `ask` means no.
+- `updates`: set to `false` to stop looking for new versions on GitHub.
 - `wifi`, `bluetooth`: set one to `false` to turn off that kind of connection. Pair again after
   changing a port.
 - `blockedApps` adds apps to the block list. `allowedApps` removes apps that a default rule blocks.
@@ -160,3 +162,10 @@ name containing words such as "bank" or "wallet". **It cannot know every app, so
 - [What changed](CHANGELOG.md)
 
 Released under the [MIT License](LICENSE).
+
+<a href="https://github.com/axcel-blade">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/public/axcel-blade-white.svg">
+    <img src="site/public/axcel-blade-black.svg" width="190" alt="Developed by Axcel Blade">
+  </picture>
+</a>

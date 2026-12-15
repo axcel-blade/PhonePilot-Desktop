@@ -58,7 +58,7 @@ function describe(name: ToolName): Tool {
 /** Defines the tools and forwards calls to core. Core makes every decision. */
 export function createMcpServer(callCore: CallCore): Server {
   const server = new Server(
-    { name: 'phonepilot', version: '1.0.0' },
+    { name: 'phonepilot', version: '1.1.0' },
     { capabilities: { tools: {} }, instructions: INSTRUCTIONS },
   );
   server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: TOOL_NAMES.map(describe) }));

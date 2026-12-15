@@ -19,4 +19,10 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
+  <!-- Debugging information contains the folder names of the PC that built it. This is set here, not only when
+       packaging, because packaging can reuse the files of an earlier build. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
 </Project>

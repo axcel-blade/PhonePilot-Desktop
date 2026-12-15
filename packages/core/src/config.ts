@@ -15,6 +15,8 @@ export interface Config extends PolicyConfig {
   /** Accept phones over Bluetooth, through the Windows helper. */
   bluetooth: boolean;
   bluetoothMaxFileBytes: number;
+  /** Let the desktop app look for new versions on GitHub, once a day. */
+  updates: boolean;
 }
 
 const DEFAULTS: Config = {
@@ -23,6 +25,7 @@ const DEFAULTS: Config = {
   wifiPort: 47823,
   wifi: true,
   bluetooth: true,
+  updates: true,
   bluetoothMaxFileBytes: 5 * 1024 * 1024,
   maxFileBytes: 100 * 1024 * 1024,
 };
@@ -38,6 +41,7 @@ export function parseConfig(json: string): Config {
     switch (key) {
       case 'wifi':
       case 'bluetooth':
+      case 'updates':
         if (typeof value !== 'boolean') throw new Error(`${key} must be true or false.`);
         config[key] = value;
         break;
@@ -98,7 +102,10 @@ export async function loadConfig(file: string): Promise<Config> {
 }
 
 /** Changes some settings and keeps the others. Nothing is written unless the result is valid. */
-export async function saveConfig(file: string, change: PolicyConfig): Promise<Config> {
+export async function saveConfig(
+  file: string,
+  change: PolicyConfig & Partial<Pick<Config, 'updates'>>,
+): Promise<Config> {
   await loadConfig(file); // never write over a file with a mistake in it
   const text = await readFile(file, 'utf8').catch((error: unknown) => {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return '{}';

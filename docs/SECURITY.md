@@ -40,11 +40,24 @@ time and no reward. Please give it a fair chance to be fixed before you publish 
 - No telemetry and no cloud server. Anything a tool returns does go to your AI client, and from there
   to its provider.
 
+## Updates
+
+- Both apps ask GitHub for the latest release of PhonePilot, at most once a day. GitHub sees your
+  internet address, but PhonePilot sends nothing about you, your phone or your PC. You can turn this off.
+- Nothing is downloaded or installed until you press **Update**.
+- The file must belong to that release, and its size and SHA-256 must match what GitHub lists. Otherwise
+  it is deleted and never opened.
+- On the phone, Android also asks you every time, and refuses an app signed with another key. The PC has
+  no such second check, because the installer is not code signed. Someone who takes over the GitHub
+  account could publish a harmful PC update.
+
 ## The desktop app
 
 - Its pages run in a sandbox, without access to files or programs. They can only use a short list of
-  calls, which the main process checks. They cannot open web pages or load anything from the internet.
+  calls, which the main process checks. They cannot open web pages themselves or load anything from the internet.
 - Only the popup can approve an action. The main window cannot.
+- It changes the settings of an AI app only when you press **Connect** or **Disconnect**, and only its own
+  entry there.
 - MCP clients cannot approve actions, change permissions or start mirroring.
 - It is always visible in the taskbar corner while it runs.
 - Mirroring shows the whole phone, including blocked apps, and what you do there is not in the log.
@@ -75,7 +88,7 @@ time and no reward. Please give it a fair chance to be fixed before you publish 
   the tokens, or click in the approval popup. If your AI client can also run commands on the PC, it could bypass PhonePilot. Do not
   approve `adb` commands or changes to `.phonepilot` there.
 - **A changed installer.** The Windows installer is not code signed, so Windows cannot tell who made
-  it. Only use one that you built or trust. The Android app is signed, and only accepts updates with the
+  it. Only use one that you built or trust. This is also true for updates. The Android app is signed, and only accepts updates with the
   same key.
 - **USB debugging is powerful.** Turn it off when you do not need it.
 - **Actions done by tapping.** Approval covers the sensitive tools. An AI that can tap can also press

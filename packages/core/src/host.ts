@@ -56,6 +56,8 @@ export interface Core {
   setStopped(stopped: boolean): Promise<void>;
   /** Saves permissions or app lists, and applies them at once. */
   updatePolicy(change: PolicyConfig | ((current: Policy) => PolicyConfig)): Promise<void>;
+  /** Saves whether the desktop app looks for new versions by itself. */
+  saveUpdates(automatic: boolean): Promise<void>;
   /** Undefined when adb cannot reach this phone. */
   adbTarget(deviceId: string): AdbTarget | undefined;
   close(): Promise<void>;
@@ -144,7 +146,13 @@ export async function startCore(options: CoreOptions): Promise<Core> {
     await writeEndpoint(paths.client, { port: server.port, token: server.clientToken });
     await writeEndpoint(paths.admin, { port: server.port, token: server.adminToken });
 
+    // One at a time, so two quick changes cannot overwrite each other.
     let saving: Promise<unknown> = Promise.resolve();
+    const inTurn = (save: () => Promise<void>) => {
+      const next = saving.then(save);
+      saving = next.catch(() => undefined);
+      return next;
+    };
     return {
       service,
       policy,
@@ -153,15 +161,15 @@ export async function startCore(options: CoreOptions): Promise<Core> {
       port: server.port,
       phones,
       setStopped,
-      updatePolicy: (change) => {
-        // One at a time, so two quick changes cannot overwrite each other.
-        const next = saving.then(async () => {
+      updatePolicy: (change) =>
+        inTurn(async () => {
           const wanted = typeof change === 'function' ? change(policy) : change;
           policy.update(await saveConfig(paths.config, wanted));
-        });
-        saving = next.catch(() => undefined);
-        return next;
-      },
+        }),
+      saveUpdates: (updates) =>
+        inTurn(async () => {
+          await saveConfig(paths.config, { updates });
+        }),
       adbTarget: (deviceId) => {
         const serial = combined?.adbSerial(deviceId);
         return adbPath === undefined || serial === undefined ? undefined : { adbPath, serial };
@@ -179,11 +187,21 @@ export async function startCore(options: CoreOptions): Promise<Core> {
 }
 
 /** The settings an AI client needs to start the MCP server with this program. */
-export function mcpConfig(command: string, env?: Record<string, string>): string {
-  const script = fileURLToPath(new URL('../../mcp-server/dist/main.js', import.meta.url));
-  const server = { command, args: [script], ...(env ? { env } : {}) };
-  return JSON.stringify({ mcpServers: { phonepilot: server } }, null, 2);
+export interface McpServer {
+  command: string;
+  args: string[];
+  env?: Record<string, string>;
 }
+
+/** How an AI client starts the MCP server. */
+export function mcpServer(command: string, env?: Record<string, string>): McpServer {
+  const script = fileURLToPath(new URL('../../mcp-server/dist/main.js', import.meta.url));
+  return { command, args: [script], ...(env ? { env } : {}) };
+}
+
+/** The same, as settings that most AI clients understand. */
+export const mcpConfig = (server: McpServer): string =>
+  JSON.stringify({ mcpServers: { phonepilot: server } }, null, 2);
 
 export function markStopped(paths: HomePaths): Promise<void> {
   return writeFile(paths.stopMarker, 'Run "pnpm core resume" to allow phone actions again.\n');

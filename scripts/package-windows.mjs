@@ -42,7 +42,7 @@ rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 run('dotnet', [
   ...['publish', 'helpers/bluetooth-win', '-c', 'Release', '-r', 'win-x64', '--self-contained'],
-  ...['-o', join(output, 'resources', 'bluetooth'), '--nologo', '-p:DebugType=none'],
+  ...['-o', join(output, 'resources', 'bluetooth'), '--nologo'],
 ]);
 
 console.log('Copying the program...');
@@ -160,10 +160,10 @@ function brand(from, to) {
   info.setStringValues(language, {
     ProductName: 'PhonePilot',
     FileDescription: 'PhonePilot',
-    CompanyName: 'PhonePilot',
+    CompanyName: 'Axcel Blade',
     InternalName: 'PhonePilot',
     OriginalFilename: 'PhonePilot.exe',
-    LegalCopyright: 'MIT License',
+    LegalCopyright: '© 2026 Axcel Blade. MIT License.',
   });
   info.outputToResourceEntries(resources.entries);
   resources.outputResource(exe);

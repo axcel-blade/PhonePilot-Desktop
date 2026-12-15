@@ -3,14 +3,14 @@
 You need a Windows 10 (2004 or newer) or Windows 11 PC, an Android 11 or newer phone, and these two
 files:
 
-- `PhonePilot-Setup-1.0.0.exe` for the PC
-- `PhonePilot-1.0.0.apk` for the phone
+- `PhonePilot-Setup-1.1.0.exe` for the PC
+- `PhonePilot-1.1.0.apk` for the phone
 
 To make them yourself, see [Build PhonePilot](BUILDING.md).
 
 ## 1. Install on the PC
 
-1. Open `PhonePilot-Setup-1.0.0.exe`.
+1. Open `PhonePilot-Setup-1.1.0.exe`.
 2. Windows may say **Windows protected your PC**, because the installer has no paid code signing
    certificate. Only continue if you made the file yourself or trust where it came from. Then choose
    **More info** > **Run anyway**.
@@ -72,10 +72,16 @@ but PhonePilot cannot know every app.
 
 ## 5. Connect your AI client
 
-1. On the PC, open **Connect an AI** and press **Copy settings**.
-2. Paste them into the MCP settings of your AI client. If it already has an `mcpServers` section, add
-   only the `phonepilot` part to it.
-3. Restart the AI client, and ask it: _"Which phones are connected?"_
+1. On the PC, open **Connect an AI**. It lists the AI apps on your PC that PhonePilot knows: Claude,
+   Claude Code, Codex, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio.
+2. Press **Connect** next to the one you want to use.
+3. Close that app completely, open it again, and ask it: _"Which phones are connected?"_
+
+PhonePilot only changes its own entry in the settings of that app. It keeps a copy of the old file next to
+it, with `.before-phonepilot` at the end of the name. **Disconnect** removes the entry again.
+
+For any other AI client, open **Connect another AI app by hand**, press **Copy settings**, and paste them
+into its MCP settings. If it already has an `mcpServers` section, add only the `phonepilot` part to it.
 
 PhonePilot must be running while you use it. It does not start with Windows by itself.
 
@@ -89,8 +95,17 @@ PhonePilot must be running while you use it. It does not start with Windows by i
 
 ## Update or remove
 
-- **Update:** open the newer installer or `.apk`. Pairings and settings stay.
-- **Remove from the PC:** use Windows Settings > Apps. It asks whether to delete your pairings,
+- **Update:** PhonePilot tells you when there is a new version. Pairings and settings stay.
+  - On the PC, open **About** and press **Update**. PhonePilot closes and opens again by itself.
+  - On the phone, tap **Update** on the home screen. The first time, Android asks you to allow PhonePilot
+    to install apps. Google Play Protect may also offer to scan the app, because it is not from Google Play.
+  - To stop looking for new versions, turn it off under **About** on the PC and under **Set up** on the
+    phone.
+- **Update from 1.0.0:** that version cannot update itself yet. Open the newer
+  [installer](https://github.com/axcel-blade/PhonePilot-Desktop/releases/latest) and
+  [`.apk`](https://github.com/axcel-blade/PhonePilot-Mobile/releases/latest) once.
+- **Remove from the PC:** first press **Disconnect** next to each AI app under **Connect an AI**. Then use
+  Windows Settings > Apps. It asks whether to delete your pairings,
   settings and log too.
 - **Remove from the phone:** uninstall it like any app. Then press **Unpair** on the PC.
 
