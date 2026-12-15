@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { State } from '../shared/api.js';
+import { About } from './About.js';
 import { Activity } from './Activity.js';
 import { Connect } from './Connect.js';
 import { Devices } from './Devices.js';
 import { message } from './hooks.js';
 import { Rules } from './Rules.js';
 
-const PAGES = { Phones: Devices, Permissions: Rules, Activity, 'Connect an AI': Connect };
+const PAGES = { Phones: Devices, Permissions: Rules, Activity, 'Connect an AI': Connect, About };
 type PageName = keyof typeof PAGES;
 
 export interface PageProps {
@@ -78,6 +79,12 @@ export function App() {
       </nav>
       <main className="page">
         {state.mock && <p className="note">This is a pretend phone, for trying things out.</p>}
+        {state.update.available !== undefined && page !== 'About' && (
+          <p className="note">
+            PhonePilot {state.update.available} is available.{' '}
+            <button onClick={() => setPage('About')}>See the update</button>
+          </p>
+        )}
         {problem !== undefined && (
           <p className="note error" role="alert">
             {problem}

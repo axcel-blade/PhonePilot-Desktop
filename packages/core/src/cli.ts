@@ -3,7 +3,7 @@ import { rm } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import QRCode from 'qrcode';
 import { homePaths, readEndpoint, secureHome } from './home.js';
-import { markStopped, mcpConfig, startCore } from './host.js';
+import { markStopped, mcpConfig, mcpServer, startCore } from './host.js';
 import { FileLog } from './log.js';
 import { PhoneStore } from './phone/pairing.js';
 
@@ -130,7 +130,7 @@ async function main([command, ...rest]: string[]): Promise<void> {
       return;
     }
     case 'mcp-config':
-      console.log(mcpConfig(process.execPath));
+      console.log(mcpConfig(mcpServer(process.execPath)));
       return;
     default:
       console.log(HELP);

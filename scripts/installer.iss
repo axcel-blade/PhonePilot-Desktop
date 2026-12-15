@@ -7,7 +7,8 @@
 AppId={{7A6E2B0C-53E4-4C0B-9C1D-2F4C7E1B8A95}
 AppName=PhonePilot
 AppVersion={#Version}
-AppPublisher=PhonePilot
+AppPublisher=Axcel Blade
+AppPublisherURL=https://github.com/axcel-blade/PhonePilot-Desktop
 VersionInfoVersion={#Version}
 ; For this Windows user only, so it never asks for administrator rights.
 PrivilegesRequired=lowest
@@ -23,6 +24,7 @@ OutputBaseFilename=PhonePilot-Setup-{#Version}
 SetupIconFile=apps\desktop\assets\icon.ico
 UninstallDisplayIcon={app}\PhonePilot.exe
 WizardStyle=modern
+WizardImageFile=scripts\images\side-164.bmp,scripts\images\side-328.bmp
 Compression=lzma2/max
 SolidCompression=yes
 ; AI clients run the MCP server from the same program, which would keep files in use.
@@ -46,12 +48,19 @@ Name: "{autodesktop}\PhonePilot"; Filename: "{app}\PhonePilot.exe"; AppUserModel
 
 [Run]
 Filename: "{app}\PhonePilot.exe"; Description: "{cm:LaunchProgram,PhonePilot}"; Flags: nowait postinstall skipifsilent
+; PhonePilot started this update itself, so it opens again.
+Filename: "{app}\PhonePilot.exe"; Flags: nowait; Check: IsUpdate
 
 [UninstallDelete]
 ; Only the browser engine's cache. Pairings and settings are handled below.
 Type: filesandordirs; Name: "{userappdata}\PhonePilot"
 
 [Code]
+function IsUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:update|no}') = 'yes';
+end;
+
 procedure QuitPhonePilot(Folder: String);
 var
   Code: Integer;

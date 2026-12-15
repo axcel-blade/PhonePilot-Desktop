@@ -1,3 +1,4 @@
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -8,6 +9,7 @@ import {
   ipcMain,
   Menu,
   nativeImage,
+  net,
   Notification,
   screen,
   session,
@@ -15,12 +17,21 @@ import {
   Tray,
   type IpcMainInvokeEvent,
 } from 'electron';
-import { homePaths, mcpConfig, startCore, type Core, type Permission } from '@phonepilot/core';
+import {
+  homePaths,
+  mcpConfig,
+  mcpServer,
+  startCore,
+  type Core,
+  type Permission,
+} from '@phonepilot/core';
 import { isToolName, TOOL_NAMES, TOOLS } from '@phonepilot/protocol';
 import QRCode from 'qrcode';
 import type { Api, Phone, Settings, State } from '../shared/api.js';
 import { ApprovalQueue } from './approvals.js';
+import { AiClients } from './clients.js';
 import { findScrcpy, Mirrors } from './mirror.js';
+import { releasePage, Updates } from './updates.js';
 
 const file = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 const PAGE = file('dist/renderer/index.html');
@@ -37,8 +48,22 @@ const shipped = app.isPackaged
 /** The installer uses this to close a running PhonePilot in an orderly way. */
 const QUIT = '--quit';
 
+/** Electron can run as plain Node, so AI clients do not need a separate Node.js. */
+const server = mcpServer(process.execPath, { ELECTRON_RUN_AS_NODE: '1' });
+const clients = new AiClients(
+  {
+    home: homedir(),
+    roaming: app.getPath('appData'),
+    local: process.env['LOCALAPPDATA'] ?? join(homedir(), 'AppData', 'Local'),
+    programFiles: process.env['ProgramFiles'] ?? 'C:\\Program Files',
+    path: process.env['PATH'] ?? '',
+  },
+  server,
+);
+
 let core: Core;
 let tray: Tray;
+let updates: Updates;
 let mainWindow: BrowserWindow | undefined;
 let approvalWindow: BrowserWindow | undefined;
 let quitting = false;
@@ -183,7 +208,7 @@ async function confirmResume(): Promise<void> {
 }
 
 async function getState(): Promise<State> {
-  const base = { stopped: core.service.stopped, notices, mock };
+  const base = { stopped: core.service.stopped, notices, mock, update: updates.state };
   const paired = new Map((core.phones?.paired ?? []).map(({ id, name }) => [id, name]));
   try {
     const { devices } = await core.service.status();
@@ -272,8 +297,17 @@ const api: Api = {
   },
   isBlocked: (name) => Promise.resolve(core.policy.isBlocked(name)),
   log: (query) => core.log.search(query, 300),
-  mcpConfig: () => Promise.resolve(clientConfig()),
-  copyMcpConfig: () => Promise.resolve(clipboard.writeText(clientConfig())),
+  mcpConfig: () => Promise.resolve(mcpConfig(server)),
+  copyMcpConfig: () => Promise.resolve(clipboard.writeText(mcpConfig(server))),
+  aiClients: () => clients.list(),
+  connectClient: async (id) => {
+    await clients.connect(id);
+    return clients.list();
+  },
+  disconnectClient: async (id) => {
+    await clients.disconnect(id);
+    return clients.list();
+  },
   openTransferFolder: async () => {
     const problem = await shell.openPath(paths.transfer);
     if (problem) throw new Error(problem);
@@ -295,12 +329,21 @@ const api: Api = {
     mirrors.stop(id);
     return Promise.resolve();
   },
+  checkForUpdate: () => updates.check(),
+  // Not waited for: the window shows the progress from the state.
+  installUpdate: () => {
+    void updates.install();
+    return Promise.resolve();
+  },
+  setAutomaticUpdates: async (automatic) => {
+    await core.saveUpdates(automatic);
+    updates.automatic = automatic;
+  },
+  openReleasePage: () => {
+    const { available, version } = updates.state;
+    return shell.openExternal(releasePage(available ?? version));
+  },
 };
-
-/** Electron can run as plain Node, so AI clients do not need a separate Node.js. */
-function clientConfig(): string {
-  return mcpConfig(process.execPath, { ELECTRON_RUN_AS_NODE: '1' });
-}
 
 const ARGUMENT_TYPES: Partial<Record<keyof Api, string[]>> = {
   setStopped: ['boolean'],
@@ -309,6 +352,9 @@ const ARGUMENT_TYPES: Partial<Record<keyof Api, string[]>> = {
   log: ['string'],
   startMirror: ['string'],
   stopMirror: ['string'],
+  setAutomaticUpdates: ['boolean'],
+  connectClient: ['string'],
+  disconnectClient: ['string'],
 };
 
 function registerIpc(): void {
@@ -357,13 +403,31 @@ async function run(): Promise<void> {
       updateTray();
     },
   });
+  updates = new Updates({
+    version: app.getVersion(),
+    canInstall: app.isPackaged,
+    automatic: core.config.updates,
+    folder: join(app.getPath('userData'), 'update'),
+    fetch: (url, init) => net.fetch(url, init),
+    onFound: (version) => {
+      const note = new Notification({
+        title: `PhonePilot ${version} is available`,
+        body: 'Open PhonePilot to update. Nothing is installed until you choose to.',
+      });
+      note.on('click', showMain);
+      note.show();
+    },
+  });
+  if (!mock) updates.start();
   tray = new Tray(nativeImage.createFromPath(file('assets/tray.png')));
   tray.on('click', showMain);
   updateTray();
   showMain();
 }
 
-app.setAppUserModelId('app.phonepilot.desktop');
+// Windows remembers one name and icon for each ID. Run from source, the program is electron.exe, so
+// with the same ID an installed PhonePilot would get the name and icon of Electron too.
+app.setAppUserModelId(app.isPackaged ? 'app.phonepilot.desktop' : 'app.phonepilot.desktop.source');
 if (!app.requestSingleInstanceLock() || process.argv.includes(QUIT)) {
   app.quit();
 } else {
@@ -378,6 +442,7 @@ if (!app.requestSingleInstanceLock() || process.argv.includes(QUIT)) {
     quitting = true;
     mirrors.stopAll();
     // Not set when startup failed.
+    (updates as Updates | undefined)?.stop();
     void Promise.resolve((core as Core | undefined)?.close())
       .catch((error: unknown) => console.error('Could not close cleanly:', error))
       .finally(() => app.quit());

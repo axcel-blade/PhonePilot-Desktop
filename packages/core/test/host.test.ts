@@ -81,6 +81,12 @@ describe('a hosted core', () => {
     expect(code(await core.service.call(tap))).toBe('app_blocked');
     expect(await settings()).toMatchObject({ wifi: false, blockedApps: ['com.example.notes'] });
   });
+  it('saves whether to look for new versions, and keeps other settings', async () => {
+    const before = await settings();
+    expect(core.config.updates).toBe(true);
+    await core.saveUpdates(false);
+    expect(await settings()).toEqual({ ...before, updates: false });
+  });
   it('refuses rules that are not allowed, and changes nothing', async () => {
     const before = await settings();
     await expect(core.updatePolicy({ permissions: { send_sms: 'allow' } })).rejects.toThrow('ask');

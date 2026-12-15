@@ -35,6 +35,18 @@ This makes `release/PhonePilot-Setup-<version>.exe`. It contains Electron, the B
 The installer is not code signed, so Windows warns about it. Avoiding that needs a certificate from a
 certificate authority.
 
+## Publish a release
+
+The apps find updates through GitHub, so the names must be exact:
+
+- The tag is `v` and the version, such as `v1.1.0`. Set the same version in `package.json` first.
+- PhonePilot-Desktop needs the file `PhonePilot-Setup-1.1.0.exe`.
+- PhonePilot-Mobile needs the file `PhonePilot-1.1.0.apk`.
+- Attach the file before you publish. Drafts and pre-releases are ignored.
+
+Each app only looks at its own repository. A release without the right file shows up as a problem under
+**About**.
+
 ## Make the signed APK
 
 See [PhonePilot Mobile](https://github.com/axcel-blade/PhonePilot-Mobile#signed-release).
