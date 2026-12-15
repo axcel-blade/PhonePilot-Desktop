@@ -3,7 +3,7 @@
 What changed in each version. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [1.1.0](https://github.com/axcel-blade/PhonePilot-Desktop/releases/tag/v1.1.0) - 2026-12-15
 
 ### Added
 
