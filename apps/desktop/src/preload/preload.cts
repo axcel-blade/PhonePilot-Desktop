@@ -17,9 +17,16 @@ const METHODS = [
   'log',
   'mcpConfig',
   'copyMcpConfig',
+  'aiClients',
+  'connectClient',
+  'disconnectClient',
   'openTransferFolder',
   'startMirror',
   'stopMirror',
+  'checkForUpdate',
+  'installUpdate',
+  'setAutomaticUpdates',
+  'openReleasePage',
 ];
 
 contextBridge.exposeInMainWorld(

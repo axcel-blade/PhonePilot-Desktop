@@ -11,6 +11,23 @@ export interface Phone extends DeviceInfo {
   mirrorProblem?: string;
 }
 
+export interface UpdateState {
+  /** The version that is running. */
+  version: string;
+  /** A newer version, if there is one. */
+  available?: string;
+  /** False when run from source. */
+  canInstall: boolean;
+  /** Look for new versions once a day. */
+  automatic: boolean;
+  activity: 'idle' | 'checking' | 'downloading' | 'installing';
+  /** How much is downloaded. */
+  percent: number;
+  /** When GitHub last answered. */
+  checkedAt?: number;
+  problem?: string;
+}
+
 export interface State {
   stopped: boolean;
   phones: Phone[];
@@ -19,6 +36,7 @@ export interface State {
   /** What happened while starting, such as "Bluetooth is off". */
   notices: string[];
   mock: boolean;
+  update: UpdateState;
 }
 
 export interface ToolSetting {
@@ -32,6 +50,17 @@ export interface Settings {
   tools: ToolSetting[];
   blockedApps: string[];
   allowedApps: string[];
+}
+
+/** An AI app on this PC that can use PhonePilot. */
+export interface AiClient {
+  id: string;
+  name: string;
+  /** Where it keeps its MCP settings. */
+  file: string;
+  /** "outdated" means that it starts a PhonePilot in another place, or an older one. */
+  status: 'connected' | 'outdated' | 'disconnected' | 'problem';
+  problem?: string;
 }
 
 export interface PairingCode {
@@ -67,9 +96,16 @@ export interface Api {
   log(query: string): Promise<LogEntry[]>;
   mcpConfig(): Promise<string>;
   copyMcpConfig(): Promise<void>;
+  aiClients(): Promise<AiClient[]>;
+  connectClient(id: string): Promise<AiClient[]>;
+  disconnectClient(id: string): Promise<AiClient[]>;
   openTransferFolder(): Promise<void>;
   startMirror(id: string): Promise<void>;
   stopMirror(id: string): Promise<void>;
+  checkForUpdate(): Promise<void>;
+  installUpdate(): Promise<void>;
+  setAutomaticUpdates(automatic: boolean): Promise<void>;
+  openReleasePage(): Promise<void>;
 }
 
 /** Only for the approval window. */
@@ -93,7 +129,14 @@ export const API_METHODS = [
   'log',
   'mcpConfig',
   'copyMcpConfig',
+  'aiClients',
+  'connectClient',
+  'disconnectClient',
   'openTransferFolder',
   'startMirror',
   'stopMirror',
+  'checkForUpdate',
+  'installUpdate',
+  'setAutomaticUpdates',
+  'openReleasePage',
 ] as const satisfies readonly (keyof Api)[];

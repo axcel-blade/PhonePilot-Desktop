@@ -55,6 +55,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         >
       </span>
       <span>Android is a trademark of Google LLC. Not affiliated with Google.</span>
+      <a class="credit" href="https://github.com/axcel-blade">
+        <picture>
+          <source srcset={`${base}axcel-blade-white.svg`} media="(prefers-color-scheme: dark)" />
+          <img
+            src={`${base}axcel-blade-black.svg`}
+            width="158"
+            height="20"
+            alt="Developed by Axcel Blade"
+          />
+        </picture>
+      </a>
     </footer>
   </body>
 </html>

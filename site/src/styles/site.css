@@ -321,3 +321,6 @@ h2 {
   color: var(--muted);
   font-size: 14px;
 }
+.credit img {
+  display: block;
+}

@@ -5,8 +5,15 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Added
+
+- Updates: PhonePilot tells you about a new release on GitHub, and installs it when you press Update
+- Connect an AI: finds the AI apps on your PC and connects them with one click
+- About page, with the version and the Axcel Blade logo
+
 ### Fixed
 
+- Running PhonePilot from source no longer gives the installed app the Electron name and icon
 - Building the installer can no longer put folder names from your PC into the Bluetooth helper
 
 ## [1.0.0](https://github.com/axcel-blade/PhonePilot-Desktop/releases/tag/v1.0.0) - 2026-12-15

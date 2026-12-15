@@ -160,10 +160,10 @@ function brand(from, to) {
   info.setStringValues(language, {
     ProductName: 'PhonePilot',
     FileDescription: 'PhonePilot',
-    CompanyName: 'PhonePilot',
+    CompanyName: 'Axcel Blade',
     InternalName: 'PhonePilot',
     OriginalFilename: 'PhonePilot.exe',
-    LegalCopyright: 'MIT License',
+    LegalCopyright: '© 2026 Axcel Blade. MIT License.',
   });
   info.outputToResourceEntries(resources.entries);
   resources.outputResource(exe);
