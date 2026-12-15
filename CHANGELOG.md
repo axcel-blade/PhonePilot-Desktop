@@ -5,7 +5,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-The first version, 1.0.0, has not been released yet.
+### Fixed
+
+- Building the installer can no longer put folder names from your PC into the Bluetooth helper
+
+## [1.0.0](https://github.com/axcel-blade/PhonePilot-Desktop/releases/tag/v1.0.0) - 2026-12-15
+
+The first version.
 
 ### Added
 
