@@ -3,14 +3,14 @@
 You need a Windows 10 (2004 or newer) or Windows 11 PC, an Android 11 or newer phone, and these two
 files:
 
-- `PhonePilot-Setup-1.0.0.exe` for the PC
-- `PhonePilot-1.0.0.apk` for the phone
+- `PhonePilot-Setup-1.1.0.exe` for the PC
+- `PhonePilot-1.1.0.apk` for the phone
 
 To make them yourself, see [Build PhonePilot](BUILDING.md).
 
 ## 1. Install on the PC
 
-1. Open `PhonePilot-Setup-1.0.0.exe`.
+1. Open `PhonePilot-Setup-1.1.0.exe`.
 2. Windows may say **Windows protected your PC**, because the installer has no paid code signing
    certificate. Only continue if you made the file yourself or trust where it came from. Then choose
    **More info** > **Run anyway**.
