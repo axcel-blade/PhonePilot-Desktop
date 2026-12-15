@@ -42,7 +42,7 @@ rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 run('dotnet', [
   ...['publish', 'helpers/bluetooth-win', '-c', 'Release', '-r', 'win-x64', '--self-contained'],
-  ...['-o', join(output, 'resources', 'bluetooth'), '--nologo', '-p:DebugType=none'],
+  ...['-o', join(output, 'resources', 'bluetooth'), '--nologo'],
 ]);
 
 console.log('Copying the program...');
